@@ -9,7 +9,6 @@ DirectoryIndex index.html
 # Rewrite engine for Single Page Application routing (so refreshing on sub-paths doesn't result in a 404)
 <IfModule mod_rewrite.c>
     RewriteEngine On
-    RewriteBase /
     
     # Do not rewrite if file or directory exists
     RewriteCond %{REQUEST_FILENAME} -f [OR]

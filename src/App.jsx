@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence, useInView, useScroll, useTransform } from 'framer-motion';
+import { motion, AnimatePresence, useInView, useScroll, useTransform, useSpring } from 'framer-motion';
 import { TermsAndConditions, PrivacyPolicy, CancellationPolicy, RefundPolicy } from './Policies';
 import {
   Menu,
@@ -23,7 +23,28 @@ import {
   Smartphone
 } from 'lucide-react';
 
-import heroBgVideo from './assets/hero_bg.mp4';
+import heroBgVideo from './assets/alt.mp4';
+import sledgeImg from './assets/sledge.jpg';
+import strengthImg from './assets/strength.jpg';
+import powerliftingImg from './assets/cardio.jpg';
+import cardioImg from './assets/cardio2.jpg';
+import physioImg from './assets/recovery.jpeg';
+import caliImg from './assets/cali.jpeg';
+import groupImg from './assets/group.jpg';
+import insta1 from './assets/instagram_wall.jpg';
+import insta_treadmills from './assets/instagram_treadmills.jpg';
+import insta_sleds from './assets/instagram_sleds.jpg';
+import insta_bikes from './assets/instagram_bikes.jpg';
+import insta_track from './assets/instagram_track.jpg';
+import insta_kids from './assets/instagram_kids.jpg';
+import insta2 from './assets/IMG_2359.JPG';
+import insta3 from './assets/IMG_2382 (1).JPG';
+import insta4 from './assets/IMG_2499.JPG';
+import insta5 from './IMG_2571.JPEG';
+import insta6 from './assets/IMG_2226.jpg';
+import insta7 from './IMG_2351.JPG';
+import insta8 from './assets/IMG_2868.JPG';
+import insta9 from './IMG_2812.JPG';
 
 const InstagramIcon = ({ size = 24, style = {}, className = "" }) => (
   <svg
@@ -112,76 +133,20 @@ const CountUp = ({ to, suffix = "", duration = 2 }) => {
 
 // Extracted 14 slide pairs for the 3D Transformations Carousel
 const slidesData = [
-  {
-    id: 1,
-    before: "https://framerusercontent.com/images/BMreqSJ9JHHir7fD02dDXt96IXE.jpg",
-    after: "https://framerusercontent.com/images/RuCOY9Rbluxh8NAp5zuSi29BrnU.jpg"
-  },
-  {
-    id: 2,
-    before: "https://framerusercontent.com/images/vp11i8SzKisvagw3dv6noPYgVEg.jpg",
-    after: "https://framerusercontent.com/images/qVPaehR7DNOPaCG4DnJCJz6787A.jpg"
-  },
-  {
-    id: 3,
-    before: "https://framerusercontent.com/images/XrjIOS1KYxTRYxmbOA5PwNiAQ.jpg",
-    after: "https://framerusercontent.com/images/YfFxrr7aINPPozjSO7w9AWSyqY.jpg"
-  },
-  {
-    id: 4,
-    before: "https://framerusercontent.com/images/Swsb6nyDPnJj3LqvGmpMbVNqS8.jpg",
-    after: "https://framerusercontent.com/images/GXM4Xu2O8OZIq3yjFh8DUXMNQE.jpg"
-  },
-  {
-    id: 5,
-    before: "https://framerusercontent.com/images/GMyPVcc8hqoMucVhUqm9zZwPB7g.jpg",
-    after: "https://framerusercontent.com/images/lKzHIf5Y2viEXwEFVPLYarc4.jpg"
-  },
-  {
-    id: 6,
-    before: "https://framerusercontent.com/images/dvSoTC67t7AxmYHcj3DgM5nPE.jpg",
-    after: "https://framerusercontent.com/images/hQR6bstHtKP6FkeJ6hXyC2ZWJ10.jpg"
-  },
-  {
-    id: 7,
-    before: "https://framerusercontent.com/images/DVpJXUyayIaSqYvnsaPKAEY27Oc.jpg",
-    after: "https://framerusercontent.com/images/1Z0E9HM8uMBceOD3euOrZYlgoQY.jpg"
-  },
-  {
-    id: 8,
-    before: "https://framerusercontent.com/images/eYYsgs8SivyYRfCWuPJqybnZRgI.jpg",
-    after: "https://framerusercontent.com/images/aRICRKjkxGZdCiJYOchl3gBgW4.jpg"
-  },
-  {
-    id: 9,
-    before: "https://framerusercontent.com/images/rEZndtYVHk2oksRCCL8gI0xgiTQ.jpg",
-    after: "https://framerusercontent.com/images/1iUo4Ja7VNyYVcIFX11YOrPdSQ.jpg"
-  },
-  {
-    id: 10,
-    before: "https://framerusercontent.com/images/DzmSgTMpADw0fhHfoTz7oPws.jpg",
-    after: "https://framerusercontent.com/images/qgbE21OPFqkBBHkzziemSBWOf2I.jpg"
-  },
-  {
-    id: 11,
-    before: "https://framerusercontent.com/images/EkPwpAMOkIKjSlpTcf8Y35hlFgo.jpg",
-    after: "https://framerusercontent.com/images/9UtOwzjZ64tngt1jhiwp0AKwmc.jpg"
-  },
-  {
-    id: 12,
-    before: "https://framerusercontent.com/images/jylHzej5HHM9MycAteyqT3yl3E.jpg",
-    after: "https://framerusercontent.com/images/cE1NKAJgjvNIJBmhX8NxV3HQRY.jpg"
-  },
-  {
-    id: 13,
-    before: "https://framerusercontent.com/images/JecgN9INqcDSGdEkv9TjteGco.jpg",
-    after: "https://framerusercontent.com/images/wv9o8m6rmPuJqvMnEkFg9Nxy5nY.jpg"
-  },
-  {
-    id: 14,
-    before: "https://framerusercontent.com/images/qi60XxMlJoWbhJeR0u2yzFnjswg.jpg",
-    after: "https://framerusercontent.com/images/OTxzVqgOecJZVtvbkUG4fyM8fMY.jpg"
-  }
+  { id: 1, before: insta2, after: insta2 },
+  { id: 2, before: insta3, after: insta3 },
+  { id: 3, before: insta4, after: insta4 },
+  { id: 4, before: insta5, after: insta5 },
+  { id: 5, before: insta6, after: insta6 },
+  { id: 6, before: insta7, after: insta7 },
+  { id: 7, before: insta8, after: insta8 },
+  { id: 8, before: insta9, after: insta9 },
+  { id: 9, before: insta2, after: insta2 },
+  { id: 10, before: insta3, after: insta3 },
+  { id: 11, before: insta4, after: insta4 },
+  { id: 12, before: insta5, after: insta5 },
+  { id: 13, before: insta6, after: insta6 },
+  { id: 14, before: insta7, after: insta7 }
 ];
 
 // Spring Animation Presets to match Framer scroll reveals
@@ -213,6 +178,9 @@ const FadeUpReveal = ({ children, delay = 0 }) => (
 
 // Canvas-based Premium Particle Background component
 const ParticleBackground = () => {
+  const isMobileDevice = typeof window !== 'undefined' && window.innerWidth < 1024;
+  if (isMobileDevice) return null;
+
   const canvasRef = useRef(null);
 
   useEffect(() => {
@@ -231,7 +199,9 @@ const ParticleBackground = () => {
     const particles = [];
     const colors = ['rgba(255, 255, 255, 0.08)', 'rgba(200, 200, 200, 0.08)', 'rgba(150, 150, 150, 0.05)'];
 
-    for (let i = 0; i < 80; i++) {
+    const isMobileDevice = typeof window !== 'undefined' && window.innerWidth < 768;
+    const particleCount = isMobileDevice ? 15 : 80;
+    for (let i = 0; i < particleCount; i++) {
       particles.push({
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height,
@@ -350,11 +320,18 @@ const getBenefitIcon = (index) => {
 };
 
 
+const getPageFromPath = (path) => {
+  if (path.endsWith('/privacy')) return 'privacy';
+  if (path.endsWith('/terms')) return 'terms';
+  if (path.endsWith('/cancellation')) return 'cancellation';
+  if (path.endsWith('/refund')) return 'refund';
+  return 'home';
+};
+
 function App() {
-  const [currentPage, setCurrentPage] = useState('home');
+  const [currentPage, setCurrentPage] = useState(() => getPageFromPath(window.location.pathname));
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
-  const [activeFaq, setActiveFaq] = useState(null);
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
   const [activeMvTab, setActiveMvTab] = useState('mission');
@@ -362,7 +339,7 @@ function App() {
   const servicesRef = useRef(null);
   const cardsContainerRef = useRef(null);
   const [scrollRange, setScrollRange] = useState(0);
-  const [isMobile, setIsMobile] = useState(false);
+  const [isMobile, setIsMobile] = useState(typeof window !== 'undefined' ? window.innerWidth < 1024 : false);
 
   // BMI Calculator States
   const [bmiHeight, setBmiHeight] = useState('');
@@ -467,14 +444,26 @@ function App() {
 
     const timer = setTimeout(calculateRange, 500);
 
+    let resizeObserver;
+    if (cardsContainerRef.current && typeof ResizeObserver !== 'undefined') {
+      resizeObserver = new ResizeObserver(() => {
+        calculateRange();
+      });
+      resizeObserver.observe(cardsContainerRef.current);
+    }
+
     return () => {
       window.removeEventListener('load', calculateRange);
       window.removeEventListener('resize', calculateRange);
       clearTimeout(timer);
+      if (resizeObserver) {
+        resizeObserver.disconnect();
+      }
     };
   }, []);
 
-  const x = useTransform(scrollYProgress, [0, 1], [0, -scrollRange]);
+  const xRaw = useTransform(scrollYProgress, [0, 1], [0, -scrollRange]);
+  const x = useSpring(xRaw, { stiffness: 90, damping: 22, mass: 0.25 });
 
   const { scrollY } = useScroll();
   const heroY = useTransform(scrollY, [0, 800], [0, 400]);
@@ -493,41 +482,7 @@ function App() {
   const trainerStatsY = useTransform(trainerScrollY, [0.15, 0.45], [40, 0]);
   const trainerStatsOpacity = useTransform(trainerScrollY, [0.15, 0.45], [0, 1]);
 
-  // FAQ Data
-  const faqs = [
-    {
-      question: "What are your operating hours?",
-      answer: "We are open Monday to Saturday from 5:30 AM to 10 PM, and on Sunday from 8:00 AM to 8 PM."
-    },
-    {
-      question: "Can I freeze my membership?",
-      answer: "Yes. Memberships can be frozen at a charge of ₹500 per month. The minimum freeze duration is one month and the maximum is twelve months. Access to the gym is not permitted during the freeze period."
-    },
-    {
-      question: "Will my membership be extended if I freeze it?",
-      answer: "Yes, your membership validity will be extended equivalent to the duration of the freeze."
-    },
-    {
-      question: "Is installment payment available for memberships?",
-      answer: "No. Full payment is required to activate any membership."
-    },
-    {
-      question: "Are memberships or personal training sessions refundable?",
-      answer: "All memberships and personal training sessions are strictly non-refundable and non-transferable."
-    },
-    {
-      question: "Can I bring my own personal trainer?",
-      answer: "No. Only trainers employed by the gym are authorized to conduct training sessions within the facility."
-    },
-    {
-      question: "Is filming or photography allowed?",
-      answer: "Yes, we strongly support filming and photography within the facility. We encourage members to capture their fitness journey and it is highly recommended to tag us."
-    },
-    {
-      question: "What are the general gym guidelines?",
-      answer: "General gym guidelines include: Carry and use a separate pair of indoor gym shoes, wear appropriate athletic attire, maintain personal hygiene, no smoking, alcohol, or chewing tobacco, no foul or abusive language. The possession, use, or sale of illegal substances will result in immediate termination of membership."
-    }
-  ];
+
 
   // Services Data
   const services = [
@@ -535,7 +490,7 @@ function App() {
       title: "Hybrid Training Program",
       desc: "Hybrid functional training programs focused on building endurance, strength, and athletic performance.",
       level: "Intermediate – Advanced",
-      duration: "120 Days",
+      duration: "Custom",
       tags: ["Foundation Training", "Advanced Hybrid Training"],
       img: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438"
     },
@@ -693,37 +648,39 @@ function App() {
     {
       title: "Strength Zone",
       desc: "Heavy-duty racks, benches & free weights for serious gains",
-      img: "https://images.unsplash.com/photo-1517838277536-f5f99be501cd"
+      img: strengthImg
     },
     {
       title: "Sledge Zone",
       desc: "Sled pushes, tire flips & prowler sprints for raw power",
-      img: "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61"
+      img: sledgeImg,
+      objectPosition: "center bottom"
     },
     {
       title: "Powerlifting Zone",
       desc: "Olympic platforms, squat racks & deadlift stations",
-      img: "https://images.unsplash.com/photo-1579758629938-03607ccdbaba"
+      img: powerliftingImg,
+      objectPosition: "center bottom"
     },
     {
       title: "Cardio Zone",
       desc: "Treadmills, spin bikes & rowing machines",
-      img: "https://images.unsplash.com/photo-1549060279-7e168fcee0c2"
+      img: cardioImg
     },
     {
       title: "Group Session Zone",
       desc: "CrossFit, Hybrid Functional Mobility",
-      img: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438"
+      img: physioImg
     },
     {
       title: "Calisthenics Zone",
       desc: "Bodyweight strength, mobility, balance & endurance training",
-      img: "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b"
+      img: caliImg
     },
     {
       title: "Physiotherapy & Recovery Zone",
       desc: "Expert-led recovery support",
-      img: "https://images.unsplash.com/photo-1599058917212-d750089bc07e"
+      img: groupImg
     }
   ];
 
@@ -751,14 +708,13 @@ function App() {
     }
   ];
 
-  // Instagram Images
   const instagramPhotos = [
-    "https://images.unsplash.com/photo-1517838277536-f5f99be501cd",
-    "https://images.unsplash.com/photo-1579758629938-03607ccdbaba",
-    "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61",
-    "https://images.unsplash.com/photo-1599058917212-d750089bc07e",
-    "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b",
-    "https://images.unsplash.com/photo-1549060279-7e168fcee0c2"
+    insta1,
+    insta_treadmills,
+    insta_sleds,
+    insta_bikes,
+    insta_track,
+    insta_kids
   ];
 
   // ESC key listener to close video lightbox
@@ -782,7 +738,7 @@ function App() {
   useEffect(() => {
     const handleScroll = () => {
       const scrollPosition = window.scrollY + 200;
-      const sections = ['home', 'about', 'services', 'bmi', 'benefits', 'areas', 'testimonials', 'events', 'faq', 'contact'];
+      const sections = ['home', 'about', 'services', 'bmi', 'benefits', 'areas', 'testimonials', 'events', 'contact'];
 
       for (const section of sections) {
         const el = document.getElementById(section);
@@ -801,10 +757,53 @@ function App() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  const navigateToPage = (pageName) => {
+    setCurrentPage(pageName);
+    let basePath = window.location.pathname;
+    const pageSuffixes = ['/privacy', '/terms', '/cancellation', '/refund'];
+    for (const suffix of pageSuffixes) {
+      if (basePath.endsWith(suffix)) {
+        basePath = basePath.substring(0, basePath.length - suffix.length);
+        break;
+      }
+    }
+    if (basePath === '') basePath = '/';
+    
+    let newPath = '';
+    if (pageName === 'home') {
+      newPath = basePath;
+    } else {
+      newPath = basePath.endsWith('/') ? `${basePath}${pageName}` : `${basePath}/${pageName}`;
+    }
+    
+    window.history.pushState(null, '', newPath);
+    window.scrollTo({ top: 0 });
+  };
+
+  useEffect(() => {
+    const handlePopState = () => {
+      setCurrentPage(getPageFromPath(window.location.pathname));
+      window.scrollTo({ top: 0 });
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
   const scrollTo = (id) => {
     setIsMobileMenuOpen(false);
     if (currentPage !== 'home') {
       setCurrentPage('home');
+      let basePath = window.location.pathname;
+      const pageSuffixes = ['/privacy', '/terms', '/cancellation', '/refund'];
+      for (const suffix of pageSuffixes) {
+        if (basePath.endsWith(suffix)) {
+          basePath = basePath.substring(0, basePath.length - suffix.length);
+          break;
+        }
+      }
+      if (basePath === '') basePath = '/';
+      window.history.pushState(null, '', basePath);
+
       setTimeout(() => {
         const el = document.getElementById(id);
         if (el) {
@@ -842,7 +841,7 @@ function App() {
             <li><a href="#benefits" onClick={(e) => { e.preventDefault(); scrollTo('benefits'); }} className={`nav-link ${activeSection === 'benefits' ? 'active' : ''}`}>Benefits</a></li>
             <li><a href="#areas" onClick={(e) => { e.preventDefault(); scrollTo('areas'); }} className={`nav-link ${activeSection === 'areas' ? 'active' : ''}`}>Training Zones</a></li>
             <li><a href="#events" onClick={(e) => { e.preventDefault(); scrollTo('events'); }} className={`nav-link ${activeSection === 'events' ? 'active' : ''}`}>Events</a></li>
-            <li><a href="#faq" onClick={(e) => { e.preventDefault(); scrollTo('faq'); }} className={`nav-link ${activeSection === 'faq' ? 'active' : ''}`}>FAQ</a></li>
+
           </ul>
 
 
@@ -870,7 +869,7 @@ function App() {
                 <li><a href="#benefits" onClick={(e) => { e.preventDefault(); scrollTo('benefits'); }} className="mobile-nav-link">Benefits</a></li>
                 <li><a href="#areas" onClick={(e) => { e.preventDefault(); scrollTo('areas'); }} className="mobile-nav-link">Training Zones</a></li>
                 <li><a href="#events" onClick={(e) => { e.preventDefault(); scrollTo('events'); }} className="mobile-nav-link">Events</a></li>
-                <li><a href="#faq" onClick={(e) => { e.preventDefault(); scrollTo('faq'); }} className="mobile-nav-link">FAQ</a></li>
+
               </ul>
 
             </motion.div>
@@ -881,7 +880,7 @@ function App() {
       {currentPage === 'home' ? (
         <>
           {/* Hero Section */}
-          <motion.section id="home" className="hero" style={{ y: heroY }}>
+          <motion.section id="home" className="hero" style={isMobile ? {} : { y: heroY }}>
             {/* Relatable background video loop */}
             <motion.div
               initial={{ scale: 1.12, opacity: 0 }}
@@ -947,27 +946,34 @@ function App() {
             <div className="container">
               <div className="trainer-grid">
                 <div className="trainer-bio">
-                  <motion.h2 className="trainer-title" style={{ x: trainerSlideX, opacity: trainerOpacity }}>
+                  <motion.h2
+                    className="trainer-title"
+                    initial={{ opacity: 0, x: -50 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true, margin: "-100px" }}
+                    transition={{ duration: 0.6, ease: "easeOut" }}
+                  >
                     ATHLONIXX <br />
                     <span className="hollow-text">FIT CLUB</span>
                   </motion.h2>
 
-                  <motion.p className="about-intro-lead" style={{ y: trainerFadeY, opacity: trainerFadeOpacity }}>
-                    ATHLONIXX Fitclub Sarjapur is where elite fitness meets proven performance. We provide modern infrastructure, certified trainers, and goal-driven programs built to transform your strength and stamina.
-                  </motion.p>
+                  <FadeUpReveal delay={0.1}>
+                    <p className="about-intro-lead">
+                      ATHLONIXX Fitclub Sarjapur is where elite fitness meets proven performance. We provide modern infrastructure, certified trainers, and goal-driven programs built to transform your strength and stamina.
+                    </p>
 
-                  <motion.div
-                    className="about-mv-container"
-                    style={{ y: trainerFadeY, opacity: trainerFadeOpacity, display: 'flex', flexDirection: 'column', gap: '20px' }}
-                  >
+                    <div
+                      className="about-mv-container"
+                      style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}
+                    >
                     <div className="mv-tabs" style={{ display: 'flex', gap: '15px' }}>
                       <button
                         onClick={() => setActiveMvTab('mission')}
                         style={{
                           padding: '10px 24px',
-                          background: activeMvTab === 'mission' ? 'var(--color-electric-blue)' : '#fff',
+                          background: activeMvTab === 'mission' ? 'var(--color-neon-yellow)' : '#fff',
                           color: '#000',
-                          border: '2px solid var(--color-electric-blue)',
+                          border: '2px solid var(--color-neon-yellow)',
                           borderRadius: '8px',
                           cursor: 'pointer',
                           fontWeight: 'bold',
@@ -980,9 +986,9 @@ function App() {
                         onClick={() => setActiveMvTab('vision')}
                         style={{
                           padding: '10px 24px',
-                          background: activeMvTab === 'vision' ? 'var(--color-electric-blue)' : '#fff',
+                          background: activeMvTab === 'vision' ? 'var(--color-neon-yellow)' : '#fff',
                           color: '#000',
-                          border: '2px solid var(--color-electric-blue)',
+                          border: '2px solid var(--color-neon-yellow)',
                           borderRadius: '8px',
                           cursor: 'pointer',
                           fontWeight: 'bold',
@@ -1006,7 +1012,7 @@ function App() {
                             style={{ width: '100%' }}
                           >
                             <h4>
-                              <Target size={16} style={{ color: 'var(--color-electric-blue)' }} />
+                              <Target size={16} style={{ color: 'var(--color-neon-yellow)' }} />
                               Our Mission
                             </h4>
                             <p>
@@ -1024,7 +1030,7 @@ function App() {
                             style={{ width: '100%' }}
                           >
                             <h4>
-                              <Compass size={16} style={{ color: 'var(--color-electric-blue)' }} />
+                              <Compass size={16} style={{ color: 'var(--color-neon-yellow)' }} />
                               Our Vision
                             </h4>
                             <p>
@@ -1034,7 +1040,8 @@ function App() {
                         )}
                       </AnimatePresence>
                     </div>
-                  </motion.div>
+                    </div>
+                  </FadeUpReveal>
 
                 </div>
               </div>
@@ -1068,7 +1075,7 @@ function App() {
                       transition={{ duration: 0.6, ease: "easeOut", delay: index * 0.05 }}
                       className="service-card-new"
                     >
-                      {/* Left Column: Text and Details (Blue Background) */}
+                      {/* Left Column: Text and Details */}
                       <div className="service-card-left">
                         <h3 className="service-card-title">{service.title}</h3>
                         <p className="service-card-desc">{service.desc}</p>
@@ -1091,7 +1098,7 @@ function App() {
                         </div>
                       </div>
 
-                      {/* Right Column: Clickable Image (Links to Contact) */}
+                      {/* Right Column: Clickable Image */}
                       <a
                         href="#contact"
                         onClick={(e) => { e.preventDefault(); scrollTo('contact'); }}
@@ -1106,6 +1113,7 @@ function App() {
               </div>
             </div>
           </section>
+
 
           {/* BMI Calculator Section */}
           <section id="bmi" className="rbmi-wrap">
@@ -1301,7 +1309,7 @@ function App() {
               <div className="training-areas-grid">
                 {/* Left Column: Sticky Header */}
                 <div className="training-areas-left-col">
-                  <h2 className="section-title-new" style={{ fontSize: '64px', lineHeight: '1.0', marginBottom: '24px', textAlign: 'left' }}>
+                  <h2 className="section-title-new" style={{ fontSize: 'clamp(32px, 5vw, 64px)', lineHeight: '1.0', marginBottom: '24px', textAlign: 'left' }}>
                     Training <br /><span className="accent-text-blue">Areas</span>
                   </h2>
                   <p className="section-desc" style={{ color: 'var(--color-light-gray)', maxWidth: '100%', fontSize: '16px', lineHeight: '1.6' }}>
@@ -1314,16 +1322,16 @@ function App() {
                   {trainingAreas.map((area, index) => (
                     <motion.div
                       key={index}
-                      initial={isMobile ? { opacity: 0, y: 35 } : {}}
-                      whileInView={isMobile ? { opacity: 1, y: 0 } : {}}
-                      viewport={{ once: true, margin: "-80px" }}
+                      initial={{ opacity: 0, y: 40 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, amount: 0.1 }}
                       transition={{ duration: 0.6, ease: "easeOut" }}
                       className="training-areas-card"
                       style={{ zIndex: index + 1 }}
                     >
                       {/* Card Background Image */}
                       <div className="training-card-bg">
-                        <img src={area.img} alt={area.title} loading="lazy" />
+                        <img src={area.img} alt={area.title} loading="lazy" style={{ objectPosition: area.objectPosition || 'center center' }} />
                         <div className="training-card-overlay"></div>
                       </div>
 
@@ -1374,10 +1382,9 @@ function App() {
                 <div className="carousel-glow-circle circle-color-end1"></div>
                 <div className="carousel-glow-circle circle-color-end2"></div>
                 <div className="carousel-glow-circle circle-color-end3"></div>
-                <div className="carousel-glow-circle circle-color-ambient"></div>
               </div>
             </div>
-          </section>
+        </section>
 
           {/* Testimonials Section */}
           <section id="testimonials" className="section">
@@ -1428,59 +1435,14 @@ function App() {
               </div>
 
               <div className="reset-event-list" style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '200px' }}>
-                <span style={{ fontSize: '2.5rem', fontWeight: '800', letterSpacing: '2px', color: 'var(--color-neon-yellow, #e4ff00)' }}>
+                <span style={{ fontSize: 'clamp(1.8rem, 8vw, 2.5rem)', fontWeight: '800', letterSpacing: '2px', color: 'var(--color-neon-yellow, #FCEF02)', whiteSpace: 'nowrap' }}>
                   COMING SOON !!!
                 </span>
               </div>
             </div>
           </section>
 
-          {/* FAQ Section */}
-          <section id="faq" className="section section-white">
-            <div className="container">
-              <FadeUpReveal>
-                <div style={{ textAlign: 'center', marginBottom: '32px' }}>
-                  <span className="section-label">(FAQ)</span>
-                  <h2 className="section-title">Frequently Asked <span className="accent-text">Questions</span></h2>
-                  <p className="section-desc" style={{ margin: '0 auto' }}>
-                    Find clear answers to the most common queries about RESET memberships and facilities.
-                  </p>
-                </div>
-              </FadeUpReveal>
 
-              <FadeUpReveal delay={0.2}>
-                <div className="faq-list">
-                  {faqs.map((faq, index) => {
-                    const isOpen = activeFaq === index;
-                    return (
-                      <div key={index} className={`faq-item ${isOpen ? 'open' : ''}`}>
-                        <div className="faq-header" onClick={() => setActiveFaq(isOpen ? null : index)}>
-                          <span className="faq-question">{faq.question}</span>
-                          <span className="faq-icon">
-                            <X size={18} style={{ transform: isOpen ? 'rotate(0deg)' : 'rotate(45deg)', transition: 'transform 0.2s ease' }} />
-                          </span>
-                        </div>
-
-                        <AnimatePresence initial={false}>
-                          {isOpen && (
-                            <motion.div
-                              initial={{ height: 0, opacity: 0 }}
-                              animate={{ height: 'auto', opacity: 1 }}
-                              exit={{ height: 0, opacity: 0 }}
-                              transition={{ duration: 0.3 }}
-                              className="faq-content"
-                            >
-                              <div className="faq-answer">{faq.answer}</div>
-                            </motion.div>
-                          )}
-                        </AnimatePresence>
-                      </div>
-                    );
-                  })}
-                </div>
-              </FadeUpReveal>
-            </div>
-          </section>
 
           {/* Book Consultation Contact Form Section */}
           <section id="contact" className="section">
@@ -1501,15 +1463,15 @@ function App() {
 
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', marginTop: '32px' }} className="contact-details-list">
                     <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                      <Phone size={18} style={{ color: 'var(--color-electric-blue)' }} />
+                      <Phone size={18} style={{ color: 'var(--color-neon-yellow)' }} />
                       <a href="tel:+918073707231" style={{ fontSize: '15px' }}>+91 8073 707 231</a>
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                      <Mail size={18} style={{ color: 'var(--color-electric-blue)' }} />
+                      <Mail size={18} style={{ color: 'var(--color-neon-yellow)' }} />
                       <a href="mailto:athlonixxfitclub@gmail.com" style={{ fontSize: '15px' }}>athlonixxfitclub@gmail.com</a>
                     </div>
                     <div style={{ display: 'flex', alignItems: 'flex-start', gap: '12px' }}>
-                      <MapPin size={18} style={{ color: 'var(--color-electric-blue)', marginTop: '4px', flexShrink: 0 }} />
+                      <MapPin size={18} style={{ color: 'var(--color-neon-yellow)', marginTop: '4px', flexShrink: 0 }} />
                       <span style={{ fontSize: '14px', lineHeight: '1.5', color: 'var(--color-light-gray)' }}>
                         Athlonixx Fit Club, Second Floor, Above Trends,<br />
                         Khata No 1293, Gram Panchayat, SY No 502-1,<br />
@@ -1534,7 +1496,7 @@ function App() {
                         exit={{ opacity: 0 }}
                         style={{ textAlign: 'center', padding: '40px 0' }}
                       >
-                        <Check size={48} style={{ color: 'var(--color-electric-blue)', marginBottom: '16px' }} />
+                        <Check size={48} style={{ color: 'var(--color-neon-yellow)', marginBottom: '16px' }} />
                         <h3 style={{ fontFamily: 'var(--font-anton)', fontSize: '28px', marginBottom: '12px' }}>Request Received</h3>
                         <p style={{ color: 'var(--color-light-gray)' }}>
                           Thank you for reaching out! We will review your request and get back to you within 24 hours.
@@ -1650,7 +1612,7 @@ function App() {
       )}
 
       {/* Bottom Call to Action Section */}
-      <section style={{ padding: '120px 20px', textAlign: 'center', backgroundColor: '#050505', borderTop: '1px solid #1a1a1a' }}>
+      <section style={{ padding: 'clamp(60px, 10vw, 120px) 20px', textAlign: 'center', backgroundColor: '#050505', borderTop: '1px solid #1a1a1a' }}>
         <div className="container">
           <h2 style={{ fontSize: 'clamp(2rem, 5vw, 4rem)', fontWeight: '800', lineHeight: '1.2', margin: 0, color: '#ffffff' }}>
             It's time to take your fitness to the next level at{' '}
@@ -1708,15 +1670,15 @@ function App() {
                 <span style={{ fontSize: '12px', fontWeight: '700', color: '#888888', textTransform: 'uppercase', letterSpacing: '1px' }}>Follow Us</span>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap' }}>
                   <a href="https://www.instagram.com/athlonixxfitclub" target="_blank" rel="noopener noreferrer" style={{ color: '#ffffff', display: 'inline-flex', alignItems: 'center', gap: '6px', textDecoration: 'none', fontSize: '14px', transition: 'opacity 0.2s' }} onMouseOver={(e) => e.currentTarget.style.opacity = '0.8'} onMouseOut={(e) => e.currentTarget.style.opacity = '1'}>
-                    <InstagramIcon size={16} style={{ color: 'var(--color-neon-yellow, #e4ff00)' }} /> Instagram
+                    <InstagramIcon size={16} style={{ color: 'var(--color-neon-yellow, #FCEF02)' }} /> Instagram
                   </a>
                   <span style={{ color: '#333333' }}>|</span>
                   <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" style={{ color: '#ffffff', display: 'inline-flex', alignItems: 'center', gap: '6px', textDecoration: 'none', fontSize: '14px', transition: 'opacity 0.2s' }} onMouseOver={(e) => e.currentTarget.style.opacity = '0.8'} onMouseOut={(e) => e.currentTarget.style.opacity = '1'}>
-                    <svg width="16" height="16" fill="var(--color-neon-yellow, #e4ff00)" viewBox="0 0 24 24"><path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z" /></svg> Facebook
+                    <svg width="16" height="16" fill="var(--color-neon-yellow, #FCEF02)" viewBox="0 0 24 24"><path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z" /></svg> Facebook
                   </a>
                   <span style={{ color: '#333333' }}>|</span>
                   <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" style={{ color: '#ffffff', display: 'inline-flex', alignItems: 'center', gap: '6px', textDecoration: 'none', fontSize: '14px', transition: 'opacity 0.2s' }} onMouseOver={(e) => e.currentTarget.style.opacity = '0.8'} onMouseOut={(e) => e.currentTarget.style.opacity = '1'}>
-                    <svg width="16" height="16" fill="var(--color-neon-yellow, #e4ff00)" viewBox="0 0 24 24"><path d="M23.498 6.163a3.003 3.003 0 0 0-2.11-2.11C19.518 3.545 12 3.545 12 3.545s-7.518 0-9.388.508a3.003 3.003 0 0 0-2.11 2.11C0 8.033 0 12 0 12s0 3.967.502 5.837a3.003 3.003 0 0 0 2.11 2.11c1.87.508 9.388.508 9.388.508s7.518 0 9.388-.508a3.002 3.002 0 0 0 2.11-2.11C24 15.967 24 12 24 12s0-3.967-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" /></svg> YouTube
+                    <svg width="16" height="16" fill="var(--color-neon-yellow, #FCEF02)" viewBox="0 0 24 24"><path d="M23.498 6.163a3.003 3.003 0 0 0-2.11-2.11C19.518 3.545 12 3.545 12 3.545s-7.518 0-9.388.508a3.003 3.003 0 0 0-2.11 2.11C0 8.033 0 12 0 12s0 3.967.502 5.837a3.003 3.003 0 0 0 2.11 2.11c1.87.508 9.388.508 9.388.508s7.518 0 9.388-.508a3.002 3.002 0 0 0 2.11-2.11C24 15.967 24 12 24 12s0-3.967-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" /></svg> YouTube
                   </a>
                 </div>
               </div>
@@ -1726,7 +1688,7 @@ function App() {
               {/* Email Row */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
                 <span style={{ fontSize: '12px', fontWeight: '700', color: '#888888', textTransform: 'uppercase', letterSpacing: '1px' }}>Email</span>
-                <a href="mailto:info@athlonixxfitclub.com" style={{ color: '#ffffff', textDecoration: 'none', fontSize: '15px', transition: 'color 0.2s' }} onMouseOver={(e) => e.target.style.color = 'var(--color-neon-yellow, #e4ff00)'} onMouseOut={(e) => e.target.style.color = '#ffffff'}>
+                <a href="mailto:info@athlonixxfitclub.com" style={{ color: '#ffffff', textDecoration: 'none', fontSize: '15px', transition: 'color 0.2s' }} onMouseOver={(e) => e.target.style.color = 'var(--color-neon-yellow, #FCEF02)'} onMouseOut={(e) => e.target.style.color = '#ffffff'}>
                   info@athlonixxfitclub.com
                 </a>
               </div>
@@ -1736,7 +1698,7 @@ function App() {
               {/* Phone Row */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
                 <span style={{ fontSize: '12px', fontWeight: '700', color: '#888888', textTransform: 'uppercase', letterSpacing: '1px' }}>Phone</span>
-                <a href="tel:+918073707231" style={{ color: '#ffffff', textDecoration: 'none', fontSize: '15px', transition: 'color 0.2s' }} onMouseOver={(e) => e.target.style.color = 'var(--color-neon-yellow, #e4ff00)'} onMouseOut={(e) => e.target.style.color = '#ffffff'}>
+                <a href="tel:+918073707231" style={{ color: '#ffffff', textDecoration: 'none', fontSize: '15px', transition: 'color 0.2s' }} onMouseOver={(e) => e.target.style.color = 'var(--color-neon-yellow, #FCEF02)'} onMouseOut={(e) => e.target.style.color = '#ffffff'}>
                   +91 8073707231
                 </a>
               </div>
@@ -1759,18 +1721,18 @@ function App() {
           {/* Bottom Row */}
           <div className="footer-bottom">
             <div className="footer-bottom-links">
-              <a href="#privacy" onClick={(e) => { e.preventDefault(); setCurrentPage('privacy'); }} style={{ color: 'inherit', textDecoration: 'none', transition: 'color 0.2s' }} onMouseOver={(e) => e.target.style.color = '#ffffff'} onMouseOut={(e) => e.target.style.color = 'inherit'}>Privacy Policy</a>
+              <a href="#privacy" onClick={(e) => { e.preventDefault(); navigateToPage('privacy'); }} style={{ color: 'inherit', textDecoration: 'none', transition: 'color 0.2s' }} onMouseOver={(e) => e.target.style.color = '#ffffff'} onMouseOut={(e) => e.target.style.color = 'inherit'}>Privacy Policy</a>
               <span style={{ color: '#222222' }}>|</span>
-              <a href="#terms" onClick={(e) => { e.preventDefault(); setCurrentPage('terms'); }} style={{ color: 'inherit', textDecoration: 'none', transition: 'color 0.2s' }} onMouseOver={(e) => e.target.style.color = '#ffffff'} onMouseOut={(e) => e.target.style.color = 'inherit'}>Terms & Conditions</a>
+              <a href="#terms" onClick={(e) => { e.preventDefault(); navigateToPage('terms'); }} style={{ color: 'inherit', textDecoration: 'none', transition: 'color 0.2s' }} onMouseOver={(e) => e.target.style.color = '#ffffff'} onMouseOut={(e) => e.target.style.color = 'inherit'}>Terms & Conditions</a>
               <span style={{ color: '#222222' }}>|</span>
-              <a href="#refund" onClick={(e) => { e.preventDefault(); setCurrentPage('refund'); }} style={{ color: 'inherit', textDecoration: 'none', transition: 'color 0.2s' }} onMouseOver={(e) => e.target.style.color = '#ffffff'} onMouseOut={(e) => e.target.style.color = 'inherit'}>Refund Policy</a>
+              <a href="#refund" onClick={(e) => { e.preventDefault(); navigateToPage('refund'); }} style={{ color: 'inherit', textDecoration: 'none', transition: 'color 0.2s' }} onMouseOver={(e) => e.target.style.color = '#ffffff'} onMouseOut={(e) => e.target.style.color = 'inherit'}>Refund Policy</a>
               <span style={{ color: '#222222' }}>|</span>
-              <a href="#cancellation" onClick={(e) => { e.preventDefault(); setCurrentPage('cancellation'); }} style={{ color: 'inherit', textDecoration: 'none', transition: 'color 0.2s' }} onMouseOver={(e) => e.target.style.color = '#ffffff'} onMouseOut={(e) => e.target.style.color = 'inherit'}>Cancellation Policy</a>
+              <a href="#cancellation" onClick={(e) => { e.preventDefault(); navigateToPage('cancellation'); }} style={{ color: 'inherit', textDecoration: 'none', transition: 'color 0.2s' }} onMouseOver={(e) => e.target.style.color = '#ffffff'} onMouseOut={(e) => e.target.style.color = 'inherit'}>Cancellation Policy</a>
               <span style={{ color: '#222222' }}>|</span>
               <a href="#contact" onClick={(e) => { e.preventDefault(); scrollTo('contact'); }} style={{ color: 'inherit', textDecoration: 'none', transition: 'color 0.2s' }} onMouseOver={(e) => e.target.style.color = '#ffffff'} onMouseOut={(e) => e.target.style.color = 'inherit'}>Contact</a>
             </div>
             <p className="footer-copy" style={{ margin: 0 }}>
-              &copy; {new Date().getFullYear()} <span style={{ color: 'var(--color-neon-yellow, #e4ff00)' }}>Athlonixx Fit Club</span>. All rights reserved.
+              &copy; {new Date().getFullYear()} <span style={{ color: 'var(--color-neon-yellow, #FCEF02)' }}>Athlonixx Fit Club</span>. All rights reserved.
             </p>
           </div>
         </div>
